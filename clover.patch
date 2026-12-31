@@ -3209,6 +3209,19 @@ index 56dd052..eed7989 100644
      );
    }
  
+diff --git a/lib/common/constant.dart b/lib/common/constant.dart
+index 3b2ec8a..8a34ae3 100644
+--- a/lib/common/constant.dart
++++ b/lib/common/constant.dart
+@@ -189,7 +189,7 @@ const proxiesListStoreKey = PageStorageKey<String>('proxies_list');
+ const toolsStoreKey = PageStorageKey<String>('tools');
+ const profilesStoreKey = PageStorageKey<String>('profiles');
+ 
+-const defaultPrimaryColor = 0xFFF44847;
++const defaultPrimaryColor = 0xFF65A30D; // 青柠绿
+ 
+ const maxLogsLength = 1024;
+ const maxRequestsLength = 2000;
 diff --git a/lib/models/clash_config.dart b/lib/models/clash_config.dart
 index 883a380..0cff175 100644
 --- a/lib/models/clash_config.dart
