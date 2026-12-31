@@ -3294,10 +3294,10 @@ index 5c34fd7..af11507 100644
          label: PageLabel.tools,
 diff --git a/lib/views/profiles/account_login.dart b/lib/views/profiles/account_login.dart
 new file mode 100644
-index 0000000..a2d0556
+index 0000000..fad9613
 --- /dev/null
 +++ b/lib/views/profiles/account_login.dart
-@@ -0,0 +1,600 @@
+@@ -0,0 +1,601 @@
 +import 'dart:async';
 +import 'dart:convert';
 +import 'dart:io';
@@ -3309,6 +3309,7 @@ index 0000000..a2d0556
 +import 'package:fl_clash/providers/providers.dart';
 +import 'package:fl_clash/state.dart';
 +import 'package:fl_clash/widgets/widgets.dart';
++import 'package:flutter/services.dart';
 +import 'package:flutter/widgets.dart';
 +import 'package:flutter_riverpod/flutter_riverpod.dart';
 +import 'package:shared_preferences/shared_preferences.dart';
