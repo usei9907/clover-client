@@ -1,0 +1,72 @@
+name: build-clover-android
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  UPSTREAM: https://github.com/concord-net/FlClash.git
+  UPSTREAM_COMMIT: 42d526e4cd56aad4571001fd6b92bcdaa05fb979
+  FLUTTER_VERSION: '3.50.3'
+  NDK_VERSION: r28c
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clone upstream FlClash (pinned) and apply Clover patch
+        run: |
+          git clone "$UPSTREAM" app
+          cd app
+          git checkout "$UPSTREAM_COMMIT"
+          git submodule update --init --recursive
+          git apply ../clover.patch
+          git status --short | head -30
+
+      - name: Fetch CA certificates
+        working-directory: app
+        run: bash concord/tool/fetch_ca_bundle.sh
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Setup NDK
+        uses: nttld/setup-ndk@v1
+        id: ndk
+        with:
+          ndk-version: ${{ env.NDK_VERSION }}
+          add-to-path: true
+          link-to-sdk: true
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Setup Android signing (optional secrets)
+        working-directory: app
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE }}
+          SIGNING_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/keystore.jks
+            chmod 600 android/app/keystore.jks
+            {
+              printf 'keyAlias=%s\n' "$SIGNING_KEY_ALIAS"
+              printf 'storePassword=%s\n' "$
