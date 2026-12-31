@@ -9,7 +9,7 @@ permissions:
 
 env:
   UPSTREAM: https://github.com/concord-net/FlClash.git
-  UPSTREAM_COMMIT: 42d526e4cd56aad4571001fd6b92bcdaa05fb979
+  UPSTREAM_COMMIT: v0.9.7
   FLUTTER_VERSION: '3.50.3'
   NDK_VERSION: r28c
 
@@ -88,7 +88,7 @@ jobs:
         working-directory: app
         env:
           ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
-        run: dart tool/package.dart android --arch arm64 -v
+        run: dart tool/package.dart android --arch arm64 --env stable -v
 
       - name: Collect APK
         run: |
