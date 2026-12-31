@@ -4639,7 +4639,7 @@ index 144bfda..4fa6f38 100644
 +  }
 +}
 diff --git a/pubspec.yaml b/pubspec.yaml
-index dd60b4f..721c422 100644
+index dd60b4f..9eac4ed 100644
 --- a/pubspec.yaml
 +++ b/pubspec.yaml
 @@ -1,7 +1,7 @@
@@ -4647,7 +4647,7 @@ index dd60b4f..721c422 100644
  description: A multi-platform proxy client based on the Concord core, simple and easy to use, open-source and ad-free.
  publish_to: 'none'
 -version: 0.9.7+2026110401
-+version: 0.9.8+2026123101
++version: 0.9.8+2026123102
  environment:
    sdk: '>=3.10.0 <4.0.0'
    flutter: '>=3.50.0'
