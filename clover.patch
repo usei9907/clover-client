@@ -3935,3 +3935,33 @@ index d3f131d..95c594f 100644
            PopupMenuItem(
              glyph: AppGlyphs.qrCode,
              label: appLocalizations.qrcode,
+diff --git a/lib/views/tools.dart b/lib/views/tools.dart
+index 144bfda..1806da5 100644
+--- a/lib/views/tools.dart
++++ b/lib/views/tools.dart
+@@ -9,6 +9,7 @@ import 'package:fl_clash/views/access.dart';
+ import 'package:fl_clash/views/backup_and_restore.dart';
+ import 'package:fl_clash/views/config/general.dart';
+ import 'package:fl_clash/views/hotkey.dart';
++import 'package:fl_clash/views/profiles/account_login.dart';
+ import 'package:fl_clash/widgets/widgets.dart';
+ import 'package:flutter/widgets.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+@@ -97,6 +98,17 @@ class _ToolViewState extends ConsumerState<ToolsView> {
+         .watch(moreToolsSelectorStateProvider)
+         .navigationItems;
+     final items = [
++      generateSection(
++        title: '青柠加速',
++        items: [
++          ListItem(
++            leading: const GlyphIcon(AppGlyphs.sync),
++            title: const Text('续费套餐'),
++            subtitle: const Text('输入优惠码续费'),
++            onTap: () => showCloverRenewal(context, ref),
++          ),
++        ],
++      ),
+       if (navigation.isNotEmpty)
+         generateSection(items: navigation.map(_buildNavigationMenuItem)),
+       _getCoreList(),
