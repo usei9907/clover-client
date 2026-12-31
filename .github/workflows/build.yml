@@ -21,6 +21,7 @@ jobs:
 
       - name: Clone upstream FlClash (pinned) and apply Clover patch
         run: |
+          git config --global url."https://github.com/".insteadOf "git@github.com:"
           git clone "$UPSTREAM" app
           cd app
           git checkout "$UPSTREAM_COMMIT"
@@ -69,4 +70,31 @@ jobs:
             chmod 600 android/app/keystore.jks
             {
               printf 'keyAlias=%s\n' "$SIGNING_KEY_ALIAS"
-              printf 'storePassword=%s\n' "$
+              printf 'storePassword=%s\n' "$SIGNING_STORE_PASSWORD"
+              printf 'keyPassword=%s\n' "$SIGNING_KEY_PASSWORD"
+            } >> android/local.properties
+            echo "release signing configured"
+          else
+            echo "no signing secrets: debug-signed test build"
+          fi
+
+      - name: Analyze changed Dart files
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze lib/views/profiles/account_login.dart lib/views/profiles/add.dart lib/views/navigation.dart lib/application.dart || true
+
+      - name: Build Android arm64 APK
+        working-directory: app
+        env:
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+        run: dart tool/package.dart android --arch arm64 -v
+
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          find app/dist -name '*.apk' -exec cp -v {} out/ \;
+          ls -la out/
+
+      - name: Publish release with APK
+        env:
