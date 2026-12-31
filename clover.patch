@@ -19,6 +19,13 @@ index d2dc4a2..8ceff77 100644
                  storePassword = releaseStorePassword
                  keyAlias = releaseKeyAlias
                  keyPassword = releaseKeyPassword
+@@ -70,6 +71,5 @@ android {
+             } else {
+                 signingConfig = signingConfigs.getByName("debug")
+-                applicationIdSuffix = ".dev"
+             }
+ 
+             proguardFiles(
 diff --git a/android/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png b/android/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png
 new file mode 100644
 index 0000000000000000000000000000000000000000..501ed74d9eb63d4bc880818d13a61526981a4969
