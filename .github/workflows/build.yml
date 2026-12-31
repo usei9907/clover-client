@@ -97,4 +97,9 @@ jobs:
           ls -la out/
 
       - name: Publish release with APK
-        env:
+        env:          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="build-$(date -u +%Y%m%d%H%M)"
+          gh release create "$tag" out/*.apk \
+            --title "Clover client $tag" \
+            --notes "Custom FlClash (GPL-3.0) based on concord-net/FlClash $UPSTREAM_COMMIT with clover.patch from this repo."
