@@ -1,5 +1,5 @@
 diff --git a/android/app/build.gradle.kts b/android/app/build.gradle.kts
-index d2dc4a2..8ceff77 100644
+index d2dc4a2..f3ee44c 100644
 --- a/android/app/build.gradle.kts
 +++ b/android/app/build.gradle.kts
 @@ -33,7 +33,7 @@ android {
@@ -19,7 +19,8 @@ index d2dc4a2..8ceff77 100644
                  storePassword = releaseStorePassword
                  keyAlias = releaseKeyAlias
                  keyPassword = releaseKeyPassword
-@@ -70,6 +71,5 @@ android {
+@@ -70,7 +71,6 @@ android {
+                 signingConfig = signingConfigs.getByName("release")
              } else {
                  signingConfig = signingConfigs.getByName("debug")
 -                applicationIdSuffix = ".dev"
@@ -3216,10 +3217,77 @@ index 56dd052..eed7989 100644
      );
    }
  
+diff --git a/lib/bootstrap.dart b/lib/bootstrap.dart
+index 509352c..a904b68 100644
+--- a/lib/bootstrap.dart
++++ b/lib/bootstrap.dart
+@@ -13,7 +13,6 @@ import 'package:fl_clash/models/models.dart';
+ import 'package:fl_clash/plugins/app.dart';
+ import 'package:fl_clash/providers/providers.dart';
+ import 'package:fl_clash/state.dart';
+-import 'package:fl_clash/views/disclaimer.dart';
+ import 'package:fl_clash/views/navigation.dart';
+ import 'package:flutter/widgets.dart';
+ import 'package:flutter/services.dart';
+@@ -170,9 +169,6 @@ class Bootstrap {
+       unawaited(window?.hide());
+     }
+     await _handleFailedPreference();
+-    if (!await _handlerDisclaimer()) {
+-      return;
+-    }
+     await _showCrashRecoveryTip();
+     if (_resetMixedPort case final value?) {
+       dialogs.showMixedPortReset(
+@@ -241,35 +237,6 @@ class Bootstrap {
+     await _container.read(systemActionProvider.notifier).handleExit(false);
+   }
+ 
+-  /// Unattended desktop installs, such as a container nobody watches, accept
+-  /// up front: the core only starts after the disclaimer is accepted.
+-  bool get _isDisclaimerAcceptedByEnvironment =>
+-      system.isDesktop &&
+-      Platform.environment['FLCLASH_ACCEPT_DISCLAIMER'] == '1';
+-
+-  /// Android's exit only finishes the activity, so Dart keeps running after
+-  /// [SystemAction.handleExit] returns and must not go on to start the app.
+-  Future<bool> _handlerDisclaimer() async {
+-    final acceptedVersion = _container.read(
+-      appSettingProvider.select((state) => state.acceptedDisclaimerVersion),
+-    );
+-    if (acceptedVersion >= disclaimerVersion) {
+-      return true;
+-    }
+-    final isDisclaimerAccepted =
+-        _isDisclaimerAcceptedByEnvironment || await requestDisclaimerConsent();
+-    if (!isDisclaimerAccepted) {
+-      await _container.read(systemActionProvider.notifier).handleExit();
+-      return false;
+-    }
+-    _container
+-        .read(appSettingProvider.notifier)
+-        .update(
+-          (state) =>
+-              state.copyWith(acceptedDisclaimerVersion: disclaimerVersion),
+-        );
+-    return true;
+-  }
+ }
+ 
+ final bootstrap = Bootstrap();
 diff --git a/lib/common/constant.dart b/lib/common/constant.dart
-index 3b2ec8a..8a34ae3 100644
+index 3b2ec8a..02d7b71 100644
 --- a/lib/common/constant.dart
 +++ b/lib/common/constant.dart
+@@ -146,7 +146,7 @@ const systemDnsRecordKey = 'system_dns_record';
+ const bootRecordKey = 'boot_record';
+ const sharedStateKey = 'sharedState';
+ const hostCredentialKey = 'host_credential';
+-const repository = 'concord-net/FlClash';
++const repository = 'usei9907/clover-client';
+ const maxMobileWidth = 600;
+ const maxLaptopWidth = 840;
+ const defaultTestUrl = 'https://www.gstatic.com/generate_204';
 @@ -189,7 +189,7 @@ const proxiesListStoreKey = PageStorageKey<String>('proxies_list');
  const toolsStoreKey = PageStorageKey<String>('tools');
  const profilesStoreKey = PageStorageKey<String>('profiles');
@@ -3229,6 +3297,41 @@ index 3b2ec8a..8a34ae3 100644
  
  const maxLogsLength = 1024;
  const maxRequestsLength = 2000;
+diff --git a/lib/common/request.dart b/lib/common/request.dart
+index d36d3c4..bed817e 100644
+--- a/lib/common/request.dart
++++ b/lib/common/request.dart
+@@ -112,10 +112,26 @@ class Request {
+     UpdateChannel channel, {
+     required String installedVersion,
+   }) async {
+-    final release = await newestRelease(channel);
+-    final remote = ReleaseVersion.tryParse(release['tag_name'] as String);
+-    final installed = installedReleaseVersion(installedVersion);
+-    return remote != null && remote > installed ? release : null;
++    // QingNing builds publish to usei9907/clover-client with build-date tags;
++    // the APK asset name carries the app version to compare.
++    final release = await latestRelease();
++    final installed = ReleaseVersion.tryParse(installedVersion);
++    if (installed == null) return null;
++    final assets = release['assets'];
++    if (assets is List) {
++      for (final asset in assets) {
++        if (asset is Map && asset['name'] is String) {
++          final match = RegExp(
++            r'-(\d+\.\d+\.\d+)-android-arm64\.apk$',
++          ).firstMatch(asset['name'] as String);
++          final remote = match == null
++              ? null
++              : ReleaseVersion.tryParse(match[1]!);
++          if (remote != null && remote > installed) return release;
++        }
++      }
++    }
++    return null;
+   }
+ 
+   Future<Map<String, dynamic>> newestRelease(UpdateChannel channel) {
 diff --git a/lib/models/clash_config.dart b/lib/models/clash_config.dart
 index 883a380..0cff175 100644
 --- a/lib/models/clash_config.dart
@@ -3242,6 +3345,19 @@ index 883a380..0cff175 100644
      @Default(false) @JsonKey(name: 'allow-lan') bool allowLan,
      @Default(LogLevel.error) @JsonKey(name: 'log-level') LogLevel logLevel,
      @Default(false) bool ipv6,
+diff --git a/lib/providers/actions/update.dart b/lib/providers/actions/update.dart
+index f968db8..e7f617e 100644
+--- a/lib/providers/actions/update.dart
++++ b/lib/providers/actions/update.dart
+@@ -78,7 +78,7 @@ class UpdateAction extends _$UpdateAction {
+   Future<UpdateCheckOutcome> _prompt(Map<String, dynamic> release) async {
+     final user = _askedByUser;
+     final tag = release['tag_name'] as String;
+-    final asset = selfUpdateAsset;
++    const SelfUpdateAsset? asset = null;
+     _state = const UpdatePrompted();
+     bool? accepted;
+     try {
 diff --git a/lib/views/navigation.dart b/lib/views/navigation.dart
 index 5c34fd7..af11507 100644
 --- a/lib/views/navigation.dart
@@ -3301,10 +3417,10 @@ index 5c34fd7..af11507 100644
          label: PageLabel.tools,
 diff --git a/lib/views/profiles/account_login.dart b/lib/views/profiles/account_login.dart
 new file mode 100644
-index 0000000..fad9613
+index 0000000..af463cb
 --- /dev/null
 +++ b/lib/views/profiles/account_login.dart
-@@ -0,0 +1,601 @@
+@@ -0,0 +1,604 @@
 +import 'dart:async';
 +import 'dart:convert';
 +import 'dart:io';
@@ -3412,9 +3528,12 @@ index 0000000..fad9613
 +  if (existing == null) {
 +    await action.addProfileFromLink(url, label: _profileLabel);
 +  } else if (existing.url == url) {
++    if (!existing.autoUpdate) {
++      await action.saveProfile(existing.copyWith(autoUpdate: true));
++    }
 +    await action.updateProfile(existing);
 +  } else {
-+    final updated = existing.copyWith(url: url);
++    final updated = existing.copyWith(url: url, autoUpdate: true);
 +    await action.saveProfile(updated);
 +    await action.updateProfile(updated);
 +  }
@@ -3936,7 +4055,7 @@ index d3f131d..95c594f 100644
              glyph: AppGlyphs.qrCode,
              label: appLocalizations.qrcode,
 diff --git a/lib/views/tools.dart b/lib/views/tools.dart
-index 144bfda..1806da5 100644
+index 144bfda..9d7d201 100644
 --- a/lib/views/tools.dart
 +++ b/lib/views/tools.dart
 @@ -9,6 +9,7 @@ import 'package:fl_clash/views/access.dart';
@@ -3947,7 +4066,23 @@ index 144bfda..1806da5 100644
  import 'package:fl_clash/widgets/widgets.dart';
  import 'package:flutter/widgets.dart';
  import 'package:flutter_riverpod/flutter_riverpod.dart';
-@@ -97,6 +98,17 @@ class _ToolViewState extends ConsumerState<ToolsView> {
+@@ -18,7 +19,6 @@ import 'config/mitm.dart';
+ import 'config/network.dart';
+ import 'config/tailscale.dart';
+ import 'developer.dart';
+-import 'disclaimer.dart';
+ import 'theme.dart';
+ 
+ class ToolsView extends ConsumerStatefulWidget {
+@@ -56,7 +56,6 @@ class _ToolViewState extends ConsumerState<ToolsView> {
+     return generateSection(
+       title: context.appLocalizations.other,
+       items: [
+-        const _DisclaimerItem(),
+         if (enableDeveloperMode) const _DeveloperItem(),
+         const _InfoItem(),
+       ],
+@@ -97,6 +96,17 @@ class _ToolViewState extends ConsumerState<ToolsView> {
          .watch(moreToolsSelectorStateProvider)
          .navigationItems;
      final items = [
@@ -3965,3 +4100,51 @@ index 144bfda..1806da5 100644
        if (navigation.isNotEmpty)
          generateSection(items: navigation.map(_buildNavigationMenuItem)),
        _getCoreList(),
+@@ -245,19 +255,6 @@ class _DnsItem extends StatelessWidget {
+   }
+ }
+ 
+-class _DisclaimerItem extends StatelessWidget {
+-  const _DisclaimerItem();
+-
+-  @override
+-  Widget build(BuildContext context) {
+-    return ListItem.open(
+-      leading: const GlyphIcon(AppGlyphs.gavel),
+-      title: Text(context.appLocalizations.disclaimer),
+-      widget: const DisclaimerView(),
+-    );
+-  }
+-}
+-
+ class _InfoItem extends StatelessWidget {
+   const _InfoItem();
+ 
+diff --git a/pubspec.yaml b/pubspec.yaml
+index dd60b4f..721c422 100644
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -1,7 +1,7 @@
+ name: fl_clash
+ description: A multi-platform proxy client based on the Concord core, simple and easy to use, open-source and ad-free.
+ publish_to: 'none'
+-version: 0.9.7+2026110401
++version: 0.9.8+2026123101
+ environment:
+   sdk: '>=3.10.0 <4.0.0'
+   flutter: '>=3.50.0'
+diff --git a/tool/src/package/version.dart b/tool/src/package/version.dart
+index 38d79f3..5e9820d 100644
+--- a/tool/src/package/version.dart
++++ b/tool/src/package/version.dart
+@@ -40,8 +40,9 @@ Future<ResolvedVersion> resolveVersion(String root, {String? tag}) async {
+   ], workingDirectory: root);
+   tag ??= _tagFromEnvironment() ?? await _tagAtHead(root);
+   if (tag != null) {
++    checkReleaseTag(tag);
+     return (
+-      version: releaseVersionOfTag(checkReleaseTag(tag)),
++      version: pubspecVersionOf(root).split('+').first,
+       commit: commit,
+       tag: tag,
+     );
