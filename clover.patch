@@ -8618,7 +8618,7 @@ z$F*5(EuYH<tr}}r)8ob@+1G-~c=0IiDPv5`HdAg(Q!h-Y5PCnH`gODabyi!rf_4)P
 wH&r3tU|`J}2=93Kfphzy!TtaIx;T#V&AI<RbtZPl>WRrZ=k>J;HEsm|4=);@b^rhX
 
 diff --git a/lib/application.dart b/lib/application.dart
-index 56dd052..eed7989 100644
+index 56dd052..6c12208 100644
 --- a/lib/application.dart
 +++ b/lib/application.dart
 @@ -12,6 +12,7 @@ import 'package:fl_clash/plugins/app.dart';
@@ -8637,7 +8637,42 @@ index 56dd052..eed7989 100644
        if (!developerBuild) {
          unawaited(app?.initShortcuts());
        }
-@@ -200,7 +202,7 @@ class ApplicationState extends ConsumerState<Application> {
+@@ -84,32 +86,8 @@ class ApplicationState extends ConsumerState<Application> {
+   }
+ 
+   void _initLink() {
+-    linkManager.initAppLinksListen((url) async {
+-      unawaited(window?.show());
+-      final message = currentAppLocalizations.createProfileFromUrlTip(url);
+-      final parts = message.split(url);
+-      final res = await dialogs.showMessage(
+-        title: currentAppLocalizations.addProfile,
+-        message: TextSpan(
+-          children: [
+-            TextSpan(text: parts.first),
+-            TextSpan(
+-              text: url,
+-              style: TextStyle(
+-                color: context.colorScheme.primary,
+-                decoration: TextDecoration.underline,
+-                decorationColor: context.colorScheme.primary,
+-              ),
+-            ),
+-            if (parts.length > 1) TextSpan(text: parts.last),
+-          ],
+-        ),
+-      );
+-      if (res != true) return;
+-      unawaited(
+-        ref.read(profilesActionProvider.notifier).addProfileFromLink(url),
+-      );
+-    });
++    // Clover custom client: deep-link profile import is disabled; the only
++    // subscription is the one synced from the account login.
+   }
+ 
+   void _autoUpdateProfilesTask() {
+@@ -200,7 +178,7 @@ class ApplicationState extends ConsumerState<Application> {
                  child: prismApp,
                );
        },
@@ -8777,10 +8812,91 @@ index f968db8..e7f617e 100644
      bool? accepted;
      try {
 diff --git a/lib/views/about.dart b/lib/views/about.dart
-index 8606bd8..acceee3 100644
+index 8606bd8..ace329a 100644
 --- a/lib/views/about.dart
 +++ b/lib/views/about.dart
-@@ -251,7 +251,7 @@ class _AboutHero extends StatelessWidget {
+@@ -11,22 +11,9 @@ import 'package:fl_clash/widgets/widgets.dart';
+ import 'package:flutter/widgets.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
+-@immutable
+-class Contributor {
+-  final String avatar;
+-  final String name;
+-
+-  const Contributor({required this.avatar, required this.name});
+-}
+-
+ class AboutView extends ConsumerWidget {
+   const AboutView({super.key});
+ 
+-  static const _contributors = [
+-    Contributor(avatar: 'assets/images/avatar/june2.jpg', name: 'June2'),
+-    Contributor(avatar: 'assets/images/avatar/arue.jpg', name: 'Arue'),
+-  ];
+-
+   Future<void> _checkUpdate(BuildContext context, WidgetRef ref) async {
+     final outcome = await ref
+         .read(updateActionProvider.notifier)
+@@ -67,23 +54,11 @@ class AboutView extends ConsumerWidget {
+           url: 'https://github.com/$repository',
+           label: 'github.com/$repository',
+         ),
+-        _buildLinkItem(
+-          leading: buildLeading(AppGlyphs.cpu),
+-          title: appLocalizations.core,
+-          url: 'https://github.com/concord-net/concord',
+-          label: 'github.com/concord-net/concord',
+-        ),
+-        _buildLinkItem(
+-          leading: buildLeading(AppGlyphs.layers),
+-          title: appLocalizations.ui,
+-          url: 'https://github.com/chen08209/prism_ui',
+-          label: 'github.com/chen08209/prism_ui',
+-        ),
+         _buildLinkItem(
+           leading: buildLeading(AppGlyphs.send),
+           title: 'Telegram',
+-          url: 'https://t.me/FlClash',
+-          label: 't.me/FlClash',
++          url: 'https://t.me/qingningjiasu',
++          label: 't.me/qingningjiasu',
+         ),
+       ],
+     );
+@@ -181,31 +156,6 @@ class AboutView extends ConsumerWidget {
+             ],
+           ),
+           _buildMoreSection(context, buildLeading),
+-          generateSection(
+-            title: appLocalizations.otherContributors,
+-            items: [
+-              for (final contributor in _contributors)
+-                ListItem(
+-                  leading: Container(
+-                    width: 40,
+-                    height: 40,
+-                    foregroundDecoration: BoxDecoration(
+-                      shape: BoxShape.circle,
+-                      image: DecorationImage(
+-                        image: AssetImage(contributor.avatar),
+-                        fit: BoxFit.cover,
+-                      ),
+-                    ),
+-                    decoration: BoxDecoration(
+-                      shape: BoxShape.circle,
+-                      color: context.colorScheme.primaryContainer,
+-                    ),
+-                  ),
+-                  title: Text(contributor.name),
+-                  subtitle: Text(appLocalizations.appIconDesign),
+-                ),
+-            ],
+-          ),
+         ],
+       ),
+     );
+@@ -251,7 +201,7 @@ class _AboutHero extends StatelessWidget {
            ),
            const SizedBox(height: 20),
            Text(
@@ -9373,10 +9489,18 @@ index 65ab080..32966aa 100644
    }
  }
 diff --git a/lib/views/navigation.dart b/lib/views/navigation.dart
-index 5c34fd7..af11507 100644
+index 5c34fd7..82ef895 100644
 --- a/lib/views/navigation.dart
 +++ b/lib/views/navigation.dart
-@@ -16,21 +16,13 @@ class Navigation implements NavigationPort {
+@@ -2,7 +2,6 @@ import 'package:fl_clash/common/app_ports.dart';
+ import 'package:fl_clash/enum/enum.dart';
+ import 'package:fl_clash/models/models.dart';
+ import 'package:fl_clash/ui/icons/app_glyphs.dart';
+-import 'package:fl_clash/views/profiles/edit.dart';
+ import 'package:fl_clash/views/views.dart';
+ import 'package:flutter/widgets.dart' show BuildContext;
+ 
+@@ -16,21 +15,13 @@ class Navigation implements NavigationPort {
      bool capturing = false,
      bool trafficStatistics = false,
    }) {
@@ -9399,7 +9523,7 @@ index 5c34fd7..af11507 100644
        NavigationItem(
          glyph: AppGlyphs.proxies,
          label: PageLabel.proxies,
-@@ -44,29 +36,6 @@ class Navigation implements NavigationPort {
+@@ -44,29 +35,6 @@ class Navigation implements NavigationPort {
          label: PageLabel.profiles,
          builder: (_) => const ProfilesView(),
        ),
@@ -9429,12 +9553,24 @@ index 5c34fd7..af11507 100644
        NavigationItem(
          glyph: AppGlyphs.tools,
          label: PageLabel.tools,
+@@ -77,8 +45,9 @@ class Navigation implements NavigationPort {
+   }
+ 
+   @override
+-  Future<void> editProfile(BuildContext context, Profile profile) =>
+-      showEditProfile(context, profile);
++  Future<void> editProfile(BuildContext context, Profile profile) async {
++    // Clover custom client: the synced profile is not editable.
++  }
+ 
+   Navigation._internal();
+ 
 diff --git a/lib/views/profiles/account_login.dart b/lib/views/profiles/account_login.dart
 new file mode 100644
-index 0000000..af463cb
+index 0000000..92b2ab6
 --- /dev/null
 +++ b/lib/views/profiles/account_login.dart
-@@ -0,0 +1,604 @@
+@@ -0,0 +1,620 @@
 +import 'dart:async';
 +import 'dart:convert';
 +import 'dart:io';
@@ -9550,6 +9686,22 @@ index 0000000..af463cb
 +    final updated = existing.copyWith(url: url, autoUpdate: true);
 +    await action.saveProfile(updated);
 +    await action.updateProfile(updated);
++  }
++  // Locked to the panel subscription: drop every other profile (manual
++  // imports from older versions) and keep only 我的套餐, selected.
++  Profile? mine;
++  for (final profile in ref.read(profilesProvider)) {
++    if (profile.label == _profileLabel && mine == null) {
++      mine = profile;
++    }
++  }
++  if (mine != null) {
++    ref.read(currentProfileIdProvider.notifier).value = mine.id;
++    for (final profile in List.of(ref.read(profilesProvider))) {
++      if (profile.id != mine.id) {
++        await action.deleteProfile(profile.id);
++      }
++    }
 +  }
 +  await _pickFlagNode(ref);
 +}
@@ -10040,39 +10192,480 @@ index 0000000..af463cb
 +  }
 +}
 diff --git a/lib/views/profiles/add.dart b/lib/views/profiles/add.dart
-index d3f131d..95c594f 100644
+index d3f131d..de413ff 100644
 --- a/lib/views/profiles/add.dart
 +++ b/lib/views/profiles/add.dart
-@@ -5,6 +5,7 @@ import 'package:fl_clash/features/form/form.dart';
- import 'package:fl_clash/pages/scan.dart';
- import 'package:fl_clash/providers/providers.dart';
+@@ -1,248 +1,35 @@
+-import 'dart:async';
+-
+-import 'package:fl_clash/common/common.dart';
+-import 'package:fl_clash/features/form/form.dart';
+-import 'package:fl_clash/pages/scan.dart';
+-import 'package:fl_clash/providers/providers.dart';
  import 'package:fl_clash/ui/icons/icons.dart';
+-import 'package:fl_clash/views/profiles/custom/custom.dart';
 +import 'package:fl_clash/views/profiles/account_login.dart';
- import 'package:fl_clash/views/profiles/custom/custom.dart';
  import 'package:fl_clash/widgets/widgets.dart';
  import 'package:flutter/widgets.dart';
-@@ -127,6 +128,16 @@ class AddProfileMenu extends ConsumerWidget {
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
+-/// The ways to add a profile, in a menu out of the control [builder] makes.
++/// Clover custom client: profiles only come from the account login sync.
++/// Manual import (link, QR code, file, custom profile) is removed so the
++/// client can only use the panel subscription.
+ class AddProfileMenu extends ConsumerWidget {
+   const AddProfileMenu({super.key, required this.builder});
+ 
+   final Widget Function(PopupOpen open) builder;
+ 
+-  Future<void> _handleAddProfileFormFile(WidgetRef ref) async {
+-    unawaited(ref.read(profilesActionProvider.notifier).addProfileFormFile());
+-  }
+-
+-  Future<void> _toScan(BuildContext context, WidgetRef ref) async {
+-    final profilesAction = ref.read(profilesActionProvider.notifier);
+-    if (system.isDesktop) {
+-      unawaited(profilesAction.addProfileFormQrCode());
+-      return;
+-    }
+-    final url = await BaseNavigator.push(context, const ScanPage());
+-    if (url == null) {
+-      return;
+-    }
+-    if (context.mounted) {
+-      await whenRouteSettled(context);
+-    }
+-    WidgetsBinding.instance.addPostFrameCallback((_) {
+-      unawaited(profilesAction.addProfileFromLink(url));
+-    });
+-  }
+-
+-  Future<void> _toAdd(BuildContext context, WidgetRef ref) async {
+-    final profilesAction = ref.read(profilesActionProvider.notifier);
+-    final appLocalizations = context.appLocalizations;
+-    final res = await showNamedUrlsForm(
+-      context,
+-      title: appLocalizations.importFromLink,
+-      urlLabel: appLocalizations.link,
+-      batchTip: appLocalizations.batchLinkInputTip,
+-      urlValidator: (value) {
+-        if (value == null || value.isEmpty) {
+-          return appLocalizations.emptyTip(appLocalizations.link);
+-        }
+-        if (!value.isUrl && !value.isShareLink) {
+-          return appLocalizations.invalidLinkTip;
+-        }
+-        return null;
+-      },
+-      existingUrls: {
+-        for (final profile in ref.read(profilesProvider))
+-          if (profile.url.isNotEmpty) profile.url,
+-      },
+-      withAgeSecretKey: true,
+-    );
+-    switch (res) {
+-      case null:
+-        return;
+-      case final NamedUrl single:
+-        unawaited(
+-          profilesAction.addProfileFromLink(
+-            single.url,
+-            label: single.label,
+-            ageSecretKey: single.ageSecretKey,
+-          ),
+-        );
+-      case UrlBatch(:final urls):
+-        unawaited(profilesAction.addProfilesFromLinks(urls));
+-    }
+-  }
+-
+-  Future<void> _toSendFromPhone(WidgetRef ref) async {
+-    final profilesAction = ref.read(profilesActionProvider.notifier);
+-    final systemAction = ref.read(systemActionProvider.notifier);
+-    if (!await systemAction.requestLocalNetworkPermission()) {
+-      final appLocalizations = currentAppLocalizations;
+-      final res = await dialogs.showMessage(
+-        message: TextSpan(text: appLocalizations.sendFromPhonePermissionDenied),
+-        confirmText: appLocalizations.settings,
+-      );
+-      if (res == true) {
+-        await systemAction.openAppSettings();
+-      }
+-      return;
+-    }
+-    final link = await dialogs.showCommonDialog<String>(
+-      child: const _SendFromPhoneDialog(),
+-    );
+-    if (link == null) {
+-      return;
+-    }
+-    final appLocalizations = currentAppLocalizations;
+-    final confirmed = await dialogs.showMessage(
+-      title: appLocalizations.sendFromPhoneConfirmTitle,
+-      message: TextSpan(text: link),
+-      confirmText: appLocalizations.import,
+-    );
+-    if (confirmed == true) {
+-      unawaited(profilesAction.addProfileFromLink(link));
+-    }
+-  }
+-
+-  void _toAddCustom(BuildContext context, WidgetRef ref) {
+-    final profileId = ref
+-        .read(profilesActionProvider.notifier)
+-        .addCustomProfile(context.appLocalizations.unnamed);
+-    unawaited(
+-      BaseNavigator.push(
+-        context,
+-        CustomProfileView(profileId: profileId, isNew: true),
+-      ),
+-    );
+-  }
+-
+   @override
+   Widget build(BuildContext context, WidgetRef ref) {
+-    final appLocalizations = context.appLocalizations;
+     return PopupAnchor(
        targetBuilder: builder,
        popupBuilder: (_) => PopupMenu(
          items: [
-+          PopupMenuItem(
-+            glyph: AppGlyphs.cloudDownload,
+-          PopupMenuItem(
+-            glyph: AppGlyphs.qrCode,
+-            label: appLocalizations.qrcode,
+-            onPressed: () => _toScan(context, ref),
+-          ),
+-          PopupMenuItem(
+-            glyph: AppGlyphs.importFile,
+-            label: appLocalizations.file,
+-            onPressed: () => _handleAddProfileFormFile(ref),
+-          ),
+           PopupMenuItem(
+             glyph: AppGlyphs.cloudDownload,
+-            label: appLocalizations.link,
+-            onPressed: () => _toAdd(context, ref),
 +            label: '账号登录',
 +            onPressed: () => showAccountLogin(context, ref),
-+          ),
-+          PopupMenuItem(
+           ),
+-          if (system.isTV)
+-            PopupMenuItem(
+-              glyph: AppGlyphs.devices,
+-              label: appLocalizations.sendFromPhone,
+-              onPressed: () => _toSendFromPhone(ref),
+-            ),
+           PopupMenuItem(
+-            section: const PopupMenuSection(),
+-            glyph: AppGlyphs.customize,
+-            label: appLocalizations.customProfile,
+-            onPressed: () => _toAddCustom(context, ref),
 +            glyph: AppGlyphs.cloudDownload,
 +            label: '续费套餐',
 +            onPressed: () => showCloverRenewal(context, ref),
-+          ),
-           PopupMenuItem(
-             glyph: AppGlyphs.qrCode,
-             label: appLocalizations.qrcode,
+           ),
+         ],
+       ),
+     );
+   }
+ }
+-
+-class _SendFromPhoneDialog extends StatefulWidget {
+-  const _SendFromPhoneDialog();
+-
+-  @override
+-  State<_SendFromPhoneDialog> createState() => _SendFromPhoneDialogState();
+-}
+-
+-class _SendFromPhoneDialogState extends State<_SendFromPhoneDialog> {
+-  LinkReceiver? _receiver;
+-  bool _failed = false;
+-
+-  @override
+-  void initState() {
+-    super.initState();
+-    unawaited(_start());
+-  }
+-
+-  Future<void> _start() async {
+-    final appLocalizations = currentAppLocalizations;
+-    final receiver = await LinkReceiver.start((
+-      title: appLocalizations.sendFromPhonePageTitle,
+-      hint: appLocalizations.sendFromPhonePageHint,
+-      send: appLocalizations.send,
+-      sent: appLocalizations.sendFromPhonePageSent,
+-      invalid: appLocalizations.invalidLinkTip,
+-    )).catchError((Object _) => null);
+-    if (!mounted) {
+-      unawaited(receiver?.close());
+-      return;
+-    }
+-    setState(() {
+-      _receiver = receiver;
+-      _failed = receiver == null;
+-    });
+-    final link = await receiver?.link;
+-    if (link != null && mounted) {
+-      Navigator.of(context).pop(link);
+-    }
+-  }
+-
+-  @override
+-  void dispose() {
+-    unawaited(_receiver?.close());
+-    super.dispose();
+-  }
+-
+-  Widget _buildContent(BuildContext context) {
+-    final appLocalizations = context.appLocalizations;
+-    if (_failed) {
+-      return Text(
+-        appLocalizations.sendFromPhoneNoNetwork,
+-        textAlign: TextAlign.center,
+-      );
+-    }
+-    final address = _receiver?.address.toString();
+-    if (address == null) {
+-      return const SizedBox.square(
+-        dimension: 96,
+-        child: Center(child: ActivityIndicator()),
+-      );
+-    }
+-    return Column(
+-      mainAxisSize: MainAxisSize.min,
+-      spacing: 16,
+-      children: [
+-        QrCodeView(data: address, size: 200),
+-        SelectableText(address, textAlign: TextAlign.center),
+-        Text(appLocalizations.sendFromPhoneTip, textAlign: TextAlign.center),
+-      ],
+-    );
+-  }
+-
+-  @override
+-  Widget build(BuildContext context) {
+-    return AlertDialog(
+-      title: context.appLocalizations.sendFromPhone,
+-      actions: [
+-        TextButton(
+-          onPressed: () => Navigator.of(context).pop(),
+-          child: Text(context.appLocalizations.cancel),
+-        ),
+-      ],
+-      child: _buildContent(context),
+-    );
+-  }
+-}
+diff --git a/lib/views/profiles/profiles.dart b/lib/views/profiles/profiles.dart
+index e7e8352..c2fc8f4 100644
+--- a/lib/views/profiles/profiles.dart
++++ b/lib/views/profiles/profiles.dart
+@@ -7,16 +7,12 @@ import 'package:fl_clash/models/models.dart';
+ import 'package:fl_clash/providers/providers.dart';
+ import 'package:fl_clash/state.dart';
+ import 'package:fl_clash/ui/icons/icons.dart';
+-import 'package:fl_clash/views/profiles/custom/custom.dart';
+-import 'package:fl_clash/views/profiles/extend/extend.dart';
+ import 'package:fl_clash/widgets/widgets.dart';
+ import 'package:flutter/services.dart';
+ import 'package:flutter/widgets.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
+ import 'add.dart';
+-import 'edit.dart';
+-import 'preview.dart';
+ import 'resources.dart';
+ 
+ Future<void> syncProfile(WidgetRef ref, Profile profile) async {
+@@ -324,35 +320,6 @@ class ProfileItem extends ConsumerWidget {
+     required this.onChanged,
+   });
+ 
+-  Future<void> _handleDeleteProfile(BuildContext context, WidgetRef ref) async {
+-    final profilesAction = ref.read(profilesActionProvider.notifier);
+-    final appLocalizations = context.appLocalizations;
+-    final users = await profilesAction.providerUsers(profile);
+-    final res = await dialogs.showMessage(
+-      title: appLocalizations.tip,
+-      message: TextSpan(
+-        text: users.isEmpty
+-            ? appLocalizations.deleteTip(appLocalizations.profile)
+-            : appLocalizations.providerInUse(
+-                profile.realLabel,
+-                users.map((item) => item.realLabel).join(', '),
+-              ),
+-      ),
+-      destructive: true,
+-      confirmText: appLocalizations.delete,
+-    );
+-    if (res != true) {
+-      return;
+-    }
+-    await profilesAction.deleteProfile(profile.id);
+-  }
+-
+-  Future<void> _handlePreview(BuildContext context) async {
+-    unawaited(
+-      pushNestedPage<void>(context, PreviewProfileView(profile: profile)),
+-    );
+-  }
+-
+   SubscriptionInfo? get _subscriptionInfo =>
+       profile.type == ProfileType.url ? profile.subscriptionInfo : null;
+ 
+@@ -388,139 +355,17 @@ class ProfileItem extends ConsumerWidget {
+     );
+   }
+ 
+-  Future<void> _handleCopyLink(BuildContext context) async {
+-    await Clipboard.setData(ClipboardData(text: profile.url));
+-    if (context.mounted) {
+-      dialogs.showBanner(
+-        context.appLocalizations.copySuccess,
+-        level: BannerLevel.success,
+-      );
+-    }
+-  }
+-
+-  Future<void> _handleExportFile(BuildContext context) async {
+-    final appLocalizations = context.appLocalizations;
+-    final res = await globalState.safeRun<bool>(() async {
+-      final mFile = await profile.file;
+-      final value = await picker.saveFile(
+-        profile.exportFileName,
+-        mFile.readAsBytesSync(),
+-      );
+-      if (value == null) return false;
+-      return true;
+-    }, title: appLocalizations.tip);
+-    if (res == true && context.mounted) {
+-      dialogs.showBanner(
+-        appLocalizations.exportSuccess,
+-        level: BannerLevel.success,
+-      );
+-    }
+-  }
+-
+-  void _handlePushGenProfilePage(BuildContext context, int id) {
+-    BaseNavigator.push(context, ExtendView(profileId: id));
+-  }
+-
+-  void _handlePushCustomProfilePage(BuildContext context, int id) {
+-    BaseNavigator.push(context, CustomProfileView(profileId: id));
+-  }
+-
+-  void _handleEdit(BuildContext context) {
+-    if (profile.type == ProfileType.custom) {
+-      _handlePushCustomProfilePage(context, profile.id);
+-    } else {
+-      unawaited(showEditProfile(context, profile));
+-    }
+-  }
+-
+   List<PopupMenuItem> _menuItems(BuildContext context, WidgetRef ref) {
++    // Clover custom client: the synced profile cannot be edited, shared or
++    // deleted; only a manual sync is offered.
+     final appLocalizations = context.appLocalizations;
+-    final isUrl = profile.type == ProfileType.url;
+-    final isCustom = profile.type == ProfileType.custom;
+     return [
+-      PopupMenuItem(
+-        glyph: AppGlyphs.edit,
+-        label: appLocalizations.edit,
+-        onPressed: () => _handleEdit(context),
+-      ),
+-      if (isCustom) ...[
+-        PopupMenuItem(
+-          glyph: AppGlyphs.textShort,
+-          label: appLocalizations.rename,
+-          onPressed: () {
+-            renameProfile(context, ref, profile);
+-          },
+-        ),
+-        PopupMenuItem(
+-          glyph: AppGlyphs.eye,
+-          label: appLocalizations.runtimeConfig,
+-          onPressed: () {
+-            _handlePreview(context);
+-          },
+-        ),
+-      ] else
+-        PopupMenuItem(
+-          glyph: AppGlyphs.puzzle,
+-          label: appLocalizations.extend,
+-          onPressed: () {
+-            _handlePushGenProfilePage(context, profile.id);
+-          },
+-        ),
+-      if (isUrl)
++      if (profile.type == ProfileType.url)
+         PopupMenuItem(
+           glyph: AppGlyphs.sync,
+           label: appLocalizations.sync,
+           onPressed: () => syncProfile(ref, profile),
+         ),
+-      if (!isCustom)
+-        PopupMenuItem(
+-          glyph: AppGlyphs.moreCircle,
+-          label: appLocalizations.more,
+-          subItems: [
+-            PopupMenuItem(
+-              glyph: AppGlyphs.eye,
+-              label: appLocalizations.runtimeConfig,
+-              onPressed: () {
+-                _handlePreview(context);
+-              },
+-            ),
+-            if (isUrl)
+-              PopupMenuItem(
+-                glyph: AppGlyphs.copy,
+-                label: appLocalizations.copyLink,
+-                onPressed: () {
+-                  _handleCopyLink(context);
+-                },
+-              ),
+-            if (isUrl)
+-              PopupMenuItem(
+-                glyph: AppGlyphs.qrCode,
+-                label: appLocalizations.qrcode,
+-                onPressed: () {
+-                  dialogs.showQrCode(
+-                    title: profile.realLabel,
+-                    data: profile.url,
+-                    message: appLocalizations.shareQrcodeTip,
+-                  );
+-                },
+-              ),
+-            PopupMenuItem(
+-              glyph: AppGlyphs.export,
+-              label: appLocalizations.exportFile,
+-              onPressed: () {
+-                _handleExportFile(context);
+-              },
+-            ),
+-          ],
+-        ),
+-      PopupMenuItem(
+-        danger: true,
+-        glyph: AppGlyphs.delete,
+-        label: appLocalizations.delete,
+-        onPressed: () {
+-          _handleDeleteProfile(context, ref);
+-        },
+-      ),
+     ];
+   }
+ 
 diff --git a/lib/views/tools.dart b/lib/views/tools.dart
-index 144bfda..4fa6f38 100644
+index 144bfda..39660a7 100644
 --- a/lib/views/tools.dart
 +++ b/lib/views/tools.dart
-@@ -19,6 +19,7 @@ import 'config/network.dart';
+@@ -6,7 +6,6 @@ import 'package:fl_clash/providers/providers.dart';
+ import 'package:fl_clash/ui/icons/icons.dart';
+ import 'package:fl_clash/views/about.dart';
+ import 'package:fl_clash/views/access.dart';
+-import 'package:fl_clash/views/backup_and_restore.dart';
+ import 'package:fl_clash/views/config/general.dart';
+ import 'package:fl_clash/views/hotkey.dart';
+ import 'package:fl_clash/widgets/widgets.dart';
+@@ -19,6 +18,7 @@ import 'config/network.dart';
  import 'config/tailscale.dart';
  import 'developer.dart';
  import 'disclaimer.dart';
@@ -10080,7 +10673,15 @@ index 144bfda..4fa6f38 100644
  import 'theme.dart';
  
  class ToolsView extends ConsumerStatefulWidget {
-@@ -97,6 +98,10 @@ class _ToolViewState extends ConsumerState<ToolsView> {
+@@ -82,7 +82,6 @@ class _ToolViewState extends ConsumerState<ToolsView> {
+         const _LocaleItem(),
+         const _ThemeItem(),
+         if (system.isDesktop) const _HotkeyItem(),
+-        const _BackupItem(),
+         const _GeneralItem(),
+       ],
+     );
+@@ -97,6 +96,10 @@ class _ToolViewState extends ConsumerState<ToolsView> {
          .watch(moreToolsSelectorStateProvider)
          .navigationItems;
      final items = [
@@ -10091,7 +10692,27 @@ index 144bfda..4fa6f38 100644
        if (navigation.isNotEmpty)
          generateSection(items: navigation.map(_buildNavigationMenuItem)),
        _getCoreList(),
-@@ -252,7 +257,7 @@ class _DisclaimerItem extends StatelessWidget {
+@@ -166,19 +169,6 @@ class _ThemeItem extends StatelessWidget {
+   }
+ }
+ 
+-class _BackupItem extends StatelessWidget {
+-  const _BackupItem();
+-
+-  @override
+-  Widget build(BuildContext context) {
+-    return ListItem.open(
+-      leading: const GlyphIcon(AppGlyphs.backupRestore),
+-      title: Text(context.appLocalizations.backupAndRestore),
+-      widget: const BackupAndRestore(),
+-    );
+-  }
+-}
+-
+ class _HotkeyItem extends StatelessWidget {
+   const _HotkeyItem();
+ 
+@@ -252,7 +242,7 @@ class _DisclaimerItem extends StatelessWidget {
    Widget build(BuildContext context) {
      return ListItem.open(
        leading: const GlyphIcon(AppGlyphs.gavel),
@@ -10100,7 +10721,7 @@ index 144bfda..4fa6f38 100644
        widget: const DisclaimerView(),
      );
    }
-@@ -283,3 +288,17 @@ class _DeveloperItem extends StatelessWidget {
+@@ -283,3 +273,17 @@ class _DeveloperItem extends StatelessWidget {
      );
    }
  }
@@ -10119,7 +10740,7 @@ index 144bfda..4fa6f38 100644
 +  }
 +}
 diff --git a/pubspec.yaml b/pubspec.yaml
-index dd60b4f..07bddca 100644
+index dd60b4f..6d03ef5 100644
 --- a/pubspec.yaml
 +++ b/pubspec.yaml
 @@ -1,7 +1,7 @@
@@ -10127,7 +10748,7 @@ index dd60b4f..07bddca 100644
  description: A multi-platform proxy client based on the Concord core, simple and easy to use, open-source and ad-free.
  publish_to: 'none'
 -version: 0.9.7+2026110401
-+version: 0.9.10+2027010102
++version: 0.9.11+2027010103
  environment:
    sdk: '>=3.10.0 <4.0.0'
    flutter: '>=3.50.0'
