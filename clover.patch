@@ -8772,6 +8772,206 @@ index d36d3c4..bed817e 100644
    }
  
    Future<Map<String, dynamic>> newestRelease(UpdateChannel channel) {
+diff --git a/lib/l10n/l10n_zh.dart b/lib/l10n/l10n_zh.dart
+index d050e32..442e16a 100644
+--- a/lib/l10n/l10n_zh.dart
++++ b/lib/l10n/l10n_zh.dart
+@@ -414,10 +414,10 @@ class AppLocalizationsZh extends AppLocalizations {
+ 
+   @override
+   String get sendFromPhonePermissionDenied =>
+-      '从手机接收链接需要「附近的设备」权限，FlClash 才能访问局域网。请在应用设置中开启。';
++      '从手机接收链接需要「附近的设备」权限，青柠加速 才能访问局域网。请在应用设置中开启。';
+ 
+   @override
+-  String get sendFromPhonePageTitle => '把链接发送到 FlClash';
++  String get sendFromPhonePageTitle => '把链接发送到 青柠加速';
+ 
+   @override
+   String get sendFromPhonePageHint => '订阅链接或代理分享链接';
+@@ -432,7 +432,7 @@ class AppLocalizationsZh extends AppLocalizations {
+   String get sendFromPhoneConfirmTitle => '导入手机发来的链接？';
+ 
+   @override
+-  String get shareQrcodeTip => '在另一台设备上用 FlClash 扫码即可导入此配置。';
++  String get shareQrcodeTip => '在另一台设备上用 青柠加速 扫码即可导入此配置。';
+ 
+   @override
+   String get qrcodeTooLongTip => '链接过长，无法生成二维码，请改用“复制链接”。';
+@@ -1338,7 +1338,7 @@ class AppLocalizationsZh extends AppLocalizations {
+ 
+   @override
+   String get disclaimerDesc =>
+-      '在使用 FlClash（以下简称“本软件”）前，请仔细阅读并充分理解本声明。点击“同意”表示你已阅读并理解以下内容；如不想继续，可点击“退出”。';
++      '在使用 青柠加速（以下简称“本软件”）前，请仔细阅读并充分理解本声明。点击“同意”表示你已阅读并理解以下内容；如不想继续，可点击“退出”。';
+ 
+   @override
+   String get disclaimerSoftwareTitle => '软件性质';
+@@ -2415,11 +2415,11 @@ class AppLocalizationsZh extends AppLocalizations {
+   String get inputProxyGroupName => '输入策略组名称';
+ 
+   @override
+-  String get helperCorruptTip => 'Helper 服务不可用，无法启用 TUN 模式，请重新安装 FlClash。';
++  String get helperCorruptTip => 'Helper 服务不可用，无法启用 TUN 模式，请重新安装 青柠加速。';
+ 
+   @override
+   String get helperInsecureDirTip =>
+-      'Helper 的副本目录（Program Files 下的 FlClashHelperService）可被其他账号修改，无法注册 Helper 服务。请检查该目录的权限后重试。';
++      'Helper 的副本目录（Program Files 下的 青柠加速HelperService）可被其他账号修改，无法注册 Helper 服务。请检查该目录的权限后重试。';
+ 
+   @override
+   String get tunAuthorizationFailed => '虚拟网卡授权失败，本次运行不使用虚拟网卡。';
+@@ -2429,12 +2429,12 @@ class AppLocalizationsZh extends AppLocalizations {
+ 
+   @override
+   String coreBlockedByPolicyTip(Object code) {
+-    return 'Windows 拒绝运行 FlClashCore.exe（错误 $code）。智能应用控制、AppLocker 等应用控制策略会拦截未签名程序，请在该策略中放行 FlClash 或关闭策略后重试。';
++    return 'Windows 拒绝运行 青柠加速Core.exe（错误 $code）。智能应用控制、AppLocker 等应用控制策略会拦截未签名程序，请在该策略中放行 青柠加速 或关闭策略后重试。';
+   }
+ 
+   @override
+   String get coreBlockedBySmartAppControlTip =>
+-      'Windows 智能应用控制拦截了未签名的 FlClashCore.exe。请打开 Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置，选择「关闭」后重新启动 FlClash。智能应用控制关闭后无法再开启，除非重装 Windows。';
++      'Windows 智能应用控制拦截了未签名的 青柠加速Core.exe。请打开 Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置，选择「关闭」后重新启动 青柠加速。智能应用控制关闭后无法再开启，除非重装 Windows。';
+ 
+   @override
+   String get hideFromList => '从列表中隐藏';
+@@ -3269,7 +3269,7 @@ class AppLocalizationsZh extends AppLocalizations {
+ 
+   @override
+   String get initFailedTip =>
+-      'FlClash 启动时出错，无法继续运行。可以复制错误详情用于反馈；如果问题反复出现，清除数据后通常可以重新启动。';
++      '青柠加速 启动时出错，无法继续运行。可以复制错误详情用于反馈；如果问题反复出现，清除数据后通常可以重新启动。';
+ 
+   @override
+   String get errorDetails => '错误详情';
+@@ -4053,7 +4053,7 @@ class AppLocalizationsZh extends AppLocalizations {
+ 
+   @override
+   String get mitmEnableTip =>
+-      '开启后，FlClash 能读取发往被解密主机的全部内容，包括 Cookie 和密码。请只为需要改写的主机开启。';
++      '开启后，青柠加速 能读取发往被解密主机的全部内容，包括 Cookie 和密码。请只为需要改写的主机开启。';
+ 
+   @override
+   String get generateCertificate => '生成证书';
+@@ -4063,7 +4063,7 @@ class AppLocalizationsZh extends AppLocalizations {
+ 
+   @override
+   String get regenerateCertificateTip =>
+-      '新证书会替换当前证书，FlClash 会尽量把当前证书从本机信任的根证书中移除。信任当前证书的其他设备都需要安装新证书。';
++      '新证书会替换当前证书，青柠加速 会尽量把当前证书从本机信任的根证书中移除。信任当前证书的其他设备都需要安装新证书。';
+ 
+   @override
+   String get exportCertificate => '导出证书';
+@@ -4144,7 +4144,7 @@ class AppLocalizationsZh extends AppLocalizations {
+ 
+   @override
+   String get mitmInstallSystemCaTip =>
+-      '检测到 root，证书将以 Magisk、KernelSU 或 APatch 模块“FlClash MITM CA”加入系统信任的根证书。之后本机所有应用都会信任它，持有其私钥的人可以解密本机的 HTTPS 流量。如需撤销，可重新生成证书，或在 root 管理器中移除该模块并重启。若拒绝 root 授权，将改为安装用户证书。';
++      '检测到 root，证书将以 Magisk、KernelSU 或 APatch 模块“青柠加速 MITM CA”加入系统信任的根证书。之后本机所有应用都会信任它，持有其私钥的人可以解密本机的 HTTPS 流量。如需撤销，可重新生成证书，或在 root 管理器中移除该模块并重启。若拒绝 root 授权，将改为安装用户证书。';
+ 
+   @override
+   String get mitmInstallUserCaTip =>
+@@ -4170,7 +4170,7 @@ class AppLocalizationsZh extends AppLocalizations {
+ 
+   @override
+   String mitmOldSystemCertificateLeftTip(Object name) {
+-    return '旧证书 $name 仍在系统信任的证书中。请在 root 管理器中允许 FlClash 使用 root 后重新生成，或在其中移除“FlClash MITM CA”模块并重启。';
++    return '旧证书 $name 仍在系统信任的证书中。请在 root 管理器中允许 青柠加速 使用 root 后重新生成，或在其中移除“青柠加速 MITM CA”模块并重启。';
+   }
+ 
+   @override
+@@ -4195,14 +4195,14 @@ class AppLocalizationsZh extends AppLocalizations {
+ 
+   @override
+   String get mitmRemoveSystemCertificateTip =>
+-      '证书由 root 模块“FlClash MITM CA”加入系统。请在 root 管理器中允许 FlClash 使用 root 后再试，或在其中移除该模块并重启手机。';
++      '证书由 root 模块“青柠加速 MITM CA”加入系统。请在 root 管理器中允许 青柠加速 使用 root 后再试，或在其中移除该模块并重启手机。';
+ 
+   @override
+   String get mitmDecryptHost => '解密此主机';
+ 
+   @override
+   String mitmDecryptHostTip(Object host) {
+-    return '要把 $host 加入主机名列表吗？之后 FlClash 能读取发往它的内容，包括 Cookie 和密码。';
++    return '要把 $host 加入主机名列表吗？之后 青柠加速 能读取发往它的内容，包括 Cookie 和密码。';
+   }
+ 
+   @override
+@@ -4296,7 +4296,7 @@ class AppLocalizationsZh extends AppLocalizations {
+ 
+   @override
+   String mitmClientSourceRisk(Object addresses) {
+-    return '它只为这些客户端解密：$addresses。开启 TUN 时，本机应用经 TUN 地址连入 FlClash，可能因此不再解密。';
++    return '它只为这些客户端解密：$addresses。开启 TUN 时，本机应用经 TUN 地址连入 青柠加速，可能因此不再解密。';
+   }
+ 
+   @override
+@@ -4346,22 +4346,22 @@ class AppLocalizationsZh extends AppLocalizations {
+   String get mitmSkipFinalRule => '模块的规则排在最前面，兜底规则会盖住后面的所有规则';
+ 
+   @override
+-  String get mitmSkipDeviceRule => '这类规则依赖 FlClash 读不到的设备或网络信息';
++  String get mitmSkipDeviceRule => '这类规则依赖 青柠加速 读不到的设备或网络信息';
+ 
+   @override
+   String get mitmSkipRequirement => '这一行的使用条件在本设备上不满足';
+ 
+   @override
+-  String get mitmSkipManagedCa => 'CA 证书由 FlClash 管理，模块不能更改';
++  String get mitmSkipManagedCa => 'CA 证书由 青柠加速 管理，模块不能更改';
+ 
+   @override
+   String get mitmSkipProxies => '模块不能修改节点和策略组';
+ 
+   @override
+-  String get mitmSkipAppOnly => '这是原 App 独有的功能，FlClash 没有对应项';
++  String get mitmSkipAppOnly => '这是原 App 独有的功能，青柠加速 没有对应项';
+ 
+   @override
+-  String get mitmSkipReflect => 'FlClash 不能把数据包原路弹回';
++  String get mitmSkipReflect => '青柠加速 不能把数据包原路弹回';
+ 
+   @override
+   String get mitmSkipSkipVerifyAll => '不会对全部主机关闭证书校验';
+@@ -4569,13 +4569,13 @@ class AppLocalizationsZh extends AppLocalizations {
+ 
+   @override
+   String get updateInstallPermissionDesc =>
+-      'FlClash 还没有安装应用的权限，系统会拦下这次更新。请在系统设置中为 FlClash 打开“安装未知应用”，然后回来安装更新。';
++      '青柠加速 还没有安装应用的权限，系统会拦下这次更新。请在系统设置中为 青柠加速 打开“安装未知应用”，然后回来安装更新。';
+ 
+   @override
+   String get updateNotVerified => '下载的更新未通过校验。';
+ 
+   @override
+-  String get updateRestartTip => 'FlClash 将关闭以安装更新，完成后自动重新打开。';
++  String get updateRestartTip => '青柠加速 将关闭以安装更新，完成后自动重新打开。';
+ 
+   @override
+   String get updateDownloadFailed => '无法下载更新。';
+@@ -4834,10 +4834,10 @@ class AppLocalizationsZh extends AppLocalizations {
+   String get tailnetNewLink => '重新获取链接';
+ 
+   @override
+-  String get tailnetStartHint => 'FlClash 服务启动后，Tailscale 会自动连接。';
++  String get tailnetStartHint => '青柠加速 服务启动后，Tailscale 会自动连接。';
+ 
+   @override
+-  String get tailnetSuspendedDesc => 'FlClash 挂起结束后，Tailscale 会自动连接。';
++  String get tailnetSuspendedDesc => '青柠加速 挂起结束后，Tailscale 会自动连接。';
+ 
+   @override
+   String get tailnetRetryHint => '重试会重新读取 Tailscale 状态，不会重新连接。';
+@@ -5118,7 +5118,7 @@ class AppLocalizationsZh extends AppLocalizations {
+   String get certificate => '证书';
+ 
+   @override
+-  String get mitmNoCertificateTip => '解密 HTTPS 需要 FlClash 在本机生成的根证书。';
++  String get mitmNoCertificateTip => '解密 HTTPS 需要 青柠加速 在本机生成的根证书。';
+ 
+   @override
+   String get generate => '生成';
 diff --git a/lib/models/clash_config.dart b/lib/models/clash_config.dart
 index 883a380..0cff175 100644
 --- a/lib/models/clash_config.dart
@@ -8785,6 +8985,43 @@ index 883a380..0cff175 100644
      @Default(false) @JsonKey(name: 'allow-lan') bool allowLan,
      @Default(LogLevel.error) @JsonKey(name: 'log-level') LogLevel logLevel,
      @Default(false) bool ipv6,
+diff --git a/lib/models/config.dart b/lib/models/config.dart
+index a1c4e18..61c6b2c 100644
+--- a/lib/models/config.dart
++++ b/lib/models/config.dart
+@@ -113,7 +113,31 @@ const defaultAuthenticationProps = AuthenticationProps();
+ const defaultNetworkProps = NetworkProps();
+ const defaultProxiesStyleProps = ProxiesStyleProps();
+ const defaultWindowProps = WindowProps();
+-const defaultAccessControlProps = AccessControlProps();
++// Clover custom client: domestic apps bypass the proxy by default
++// (blacklist mode: checked apps are excluded from the VPN and go direct).
++// Only applies when no saved access-control setting exists; existing
++// user choices are kept as-is.
++const defaultAccessControlProps = AccessControlProps(
++  enable: true,
++  mode: AccessControlMode.rejectSelected,
++  rejectList: [
++      'com.tencent.mm',
++      'com.tencent.mobileqq',
++      'com.eg.android.AlipayGphone',
++      'com.taobao.taobao',
++      'com.jingdong.app.mall',
++      'com.xunmeng.pinduoduo',
++      'com.ss.android.ugc.aweme',
++      'tv.danmaku.bili',
++      'com.xingin.xhs',
++      'com.sankuai.meituan',
++      'me.ele',
++      'com.autonavi.minimap',
++      'com.baidu.BaiduMap',
++      'com.netease.cloudmusic',
++      'com.tencent.qqmusic',
++  ],
++);
+ const defaultThemeProps = ThemeProps(primaryColor: defaultPrimaryColor);
+ 
+ HotKeyAction _defaultHotKeyAction(HotAction action, PhysicalKeyboardKey key) {
 diff --git a/lib/pages/error.dart b/lib/pages/error.dart
 index e7a276e..f49c6af 100644
 --- a/lib/pages/error.dart
@@ -8812,10 +9049,16 @@ index f968db8..e7f617e 100644
      bool? accepted;
      try {
 diff --git a/lib/views/about.dart b/lib/views/about.dart
-index 8606bd8..ace329a 100644
+index 8606bd8..25117fe 100644
 --- a/lib/views/about.dart
 +++ b/lib/views/about.dart
-@@ -11,22 +11,9 @@ import 'package:fl_clash/widgets/widgets.dart';
+@@ -1,5 +1,3 @@
+-import 'dart:async';
+-
+ import 'package:fl_clash/common/common.dart';
+ import 'package:fl_clash/enum/enum.dart';
+ import 'package:fl_clash/providers/providers.dart';
+@@ -11,22 +9,9 @@ import 'package:fl_clash/widgets/widgets.dart';
  import 'package:flutter/widgets.dart';
  import 'package:flutter_riverpod/flutter_riverpod.dart';
  
@@ -8838,7 +9081,7 @@ index 8606bd8..ace329a 100644
    Future<void> _checkUpdate(BuildContext context, WidgetRef ref) async {
      final outcome = await ref
          .read(updateActionProvider.notifier)
-@@ -67,23 +54,11 @@ class AboutView extends ConsumerWidget {
+@@ -67,23 +52,11 @@ class AboutView extends ConsumerWidget {
            url: 'https://github.com/$repository',
            label: 'github.com/$repository',
          ),
@@ -8864,7 +9107,39 @@ index 8606bd8..ace329a 100644
          ),
        ],
      );
-@@ -181,31 +156,6 @@ class AboutView extends ConsumerWidget {
+@@ -140,15 +113,6 @@ class AboutView extends ConsumerWidget {
+             onCheckUpdate: () {
+               _checkUpdate(context, ref);
+             },
+-            onEnterDeveloperMode: () {
+-              ref
+-                  .read(appSettingProvider.notifier)
+-                  .update((state) => state.copyWith(developerMode: true));
+-              dialogs.showBanner(
+-                appLocalizations.developerModeEnableTip,
+-                level: BannerLevel.success,
+-              );
+-            },
+           ),
+           const SizedBox(height: 8),
+           generateSection(
+@@ -165,47 +129,9 @@ class AboutView extends ConsumerWidget {
+                     .read(appSettingProvider.notifier)
+                     .update((state) => state.copyWith(autoCheckUpdate: value)),
+               ),
+-              ConfigOptionsItem<UpdateChannel>(
+-                leading: buildLeading(AppGlyphs.updateChannel),
+-                minHeight: badgeRowHeight,
+-                title: (l) => l.updateChannel,
+-                options: UpdateChannel.values,
+-                textBuilder: (channel) => channel.label,
+-                selector: appSettingProvider.select(
+-                  (state) => state.updateChannel,
+-                ),
+-                onChanged: (ref, value) => ref
+-                    .read(appSettingProvider.notifier)
+-                    .update((state) => state.copyWith(updateChannel: value)),
+-              ),
              ],
            ),
            _buildMoreSection(context, buildLeading),
@@ -8896,7 +9171,36 @@ index 8606bd8..ace329a 100644
          ],
        ),
      );
-@@ -251,7 +201,7 @@ class _AboutHero extends StatelessWidget {
+@@ -214,12 +140,8 @@ class AboutView extends ConsumerWidget {
+ 
+ class _AboutHero extends StatelessWidget {
+   final VoidCallback onCheckUpdate;
+-  final VoidCallback onEnterDeveloperMode;
+ 
+-  const _AboutHero({
+-    required this.onCheckUpdate,
+-    required this.onEnterDeveloperMode,
+-  });
++  const _AboutHero({required this.onCheckUpdate});
+ 
+   static const _logoSize = 96.0;
+   static const _logoInset = 14.0;
+@@ -232,9 +154,7 @@ class _AboutHero extends StatelessWidget {
+       padding: context.listInsets.page(top: infoSectionSpacing),
+       child: Column(
+         children: [
+-          _DeveloperModeDetector(
+-            onEnterDeveloperMode: onEnterDeveloperMode,
+-            child: DecoratedBox(
++          DecoratedBox(
+               decoration: ShapeDecoration(
+                 color: context.raisedSurfaceLevel.colorOf(colorScheme),
+                 shape: AppShape.all(AppCorner.fit(_logoSize)),
+@@ -247,11 +167,10 @@ class _AboutHero extends StatelessWidget {
+                   height: _logoSize - _logoInset * 2,
+                 ),
+               ),
+-            ),
            ),
            const SizedBox(height: 20),
            Text(
@@ -8905,6 +9209,127 @@ index 8606bd8..ace329a 100644
              style: AppTextStyle.title2.of(context, emphasized: true),
            ),
            const SizedBox(height: 10),
+@@ -276,7 +195,7 @@ class _AboutHero extends StatelessWidget {
+           ConstrainedBox(
+             constraints: const BoxConstraints(maxWidth: 420),
+             child: Text(
+-              appLocalizations.desc,
++              '登录账号即可使用，套餐自动同步。\n基于 FlClash 开源项目',
+               textAlign: TextAlign.center,
+               style: AppTextStyle.subheadline
+                   .of(context)
+@@ -324,48 +243,3 @@ class _Pill extends StatelessWidget {
+   }
+ }
+ 
+-class _DeveloperModeDetector extends StatefulWidget {
+-  final Widget child;
+-  final VoidCallback onEnterDeveloperMode;
+-
+-  const _DeveloperModeDetector({
+-    required this.child,
+-    required this.onEnterDeveloperMode,
+-  });
+-
+-  @override
+-  State<_DeveloperModeDetector> createState() => _DeveloperModeDetectorState();
+-}
+-
+-class _DeveloperModeDetectorState extends State<_DeveloperModeDetector> {
+-  int _counter = 0;
+-  Timer? _timer;
+-
+-  void _handleTap() {
+-    _counter++;
+-    if (_counter >= 5) {
+-      widget.onEnterDeveloperMode();
+-      _resetCounter();
+-    } else {
+-      _timer?.cancel();
+-      _timer = Timer(const Duration(seconds: 1), _resetCounter);
+-    }
+-  }
+-
+-  void _resetCounter() {
+-    _counter = 0;
+-    _timer?.cancel();
+-    _timer = null;
+-  }
+-
+-  @override
+-  void dispose() {
+-    _timer?.cancel();
+-    super.dispose();
+-  }
+-
+-  @override
+-  Widget build(BuildContext context) {
+-    return GestureDetector(onTap: _handleTap, child: widget.child);
+-  }
+-}
+diff --git a/lib/views/config/general.dart b/lib/views/config/general.dart
+index 8e04c97..16d69d5 100644
+--- a/lib/views/config/general.dart
++++ b/lib/views/config/general.dart
+@@ -283,10 +283,6 @@ class GeneralView extends ConsumerWidget {
+         select: (state) => state.autoRun,
+         update: (state, value) => state.copyWith(autoRun: value),
+       ),
+-      ListItem.open(
+-        title: Text(appLocalizations.onDemand),
+-        widget: const OnDemandView(),
+-      ),
+       _appSettingToggle(
+         title: (l) => l.minimizeOnExit,
+         select: (state) => state.minimizeOnExit,
+@@ -410,14 +406,6 @@ class GeneralView extends ConsumerWidget {
+   @override
+   Widget build(BuildContext context, ref) {
+     final appLocalizations = context.appLocalizations;
+-    final authentication = ref.watch(
+-      networkSettingProvider.select((state) => state.authentication.enable),
+-    );
+-    final externalController = ref.watch(
+-      patchClashConfigProvider.select(
+-        (state) => state.externalController == ExternalControllerStatus.open,
+-      ),
+-    );
+     return BaseScaffold(
+       title: appLocalizations.general,
+       body: SectionsView(
+@@ -427,32 +415,6 @@ class GeneralView extends ConsumerWidget {
+             items: _startupItems(appLocalizations),
+             footer: appLocalizations.autoRunDesc,
+           ),
+-          generateSection(
+-            title: appLocalizations.requests,
+-            items: _requestItems(),
+-            footer: appLocalizations.checkCertificateDesc,
+-          ),
+-          generateSection(
+-            title: appLocalizations.inbound,
+-            items: _inboundItems(
+-              authentication: authentication,
+-              externalController: externalController,
+-            ),
+-            footer: [
+-              appLocalizations.externalControllerDesc,
+-              if (externalController)
+-                appLocalizations.externalControllerCorsDesc,
+-            ].join('\n'),
+-          ),
+-          generateSection(
+-            title: appLocalizations.connection,
+-            items: _connectionItems(),
+-          ),
+-          OverrideSection(
+-            title: appLocalizations.core,
+-            spec: _generalOverrideSpec,
+-            items: _coreItems(),
+-          ),
+           generateSection(
+             title: appLocalizations.logsAndDiagnostics,
+             items: _logItems(),
 diff --git a/lib/views/disclaimer.dart b/lib/views/disclaimer.dart
 index 65ab080..32966aa 100644
 --- a/lib/views/disclaimer.dart
@@ -10654,10 +11079,10 @@ index e7e8352..c2fc8f4 100644
    }
  
 diff --git a/lib/views/tools.dart b/lib/views/tools.dart
-index 144bfda..39660a7 100644
+index 144bfda..72f31b3 100644
 --- a/lib/views/tools.dart
 +++ b/lib/views/tools.dart
-@@ -6,7 +6,6 @@ import 'package:fl_clash/providers/providers.dart';
+@@ -6,19 +6,14 @@ import 'package:fl_clash/providers/providers.dart';
  import 'package:fl_clash/ui/icons/icons.dart';
  import 'package:fl_clash/views/about.dart';
  import 'package:fl_clash/views/access.dart';
@@ -10665,15 +11090,51 @@ index 144bfda..39660a7 100644
  import 'package:fl_clash/views/config/general.dart';
  import 'package:fl_clash/views/hotkey.dart';
  import 'package:fl_clash/widgets/widgets.dart';
-@@ -19,6 +18,7 @@ import 'config/network.dart';
- import 'config/tailscale.dart';
- import 'developer.dart';
+ import 'package:flutter/widgets.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
+-import 'config/dns.dart';
+-import 'config/mitm.dart';
+-import 'config/network.dart';
+-import 'config/tailscale.dart';
+-import 'developer.dart';
  import 'disclaimer.dart';
 +import 'profiles/account_login.dart';
  import 'theme.dart';
  
  class ToolsView extends ConsumerStatefulWidget {
-@@ -82,7 +82,6 @@ class _ToolViewState extends ConsumerState<ToolsView> {
+@@ -52,29 +47,16 @@ class _ToolViewState extends ConsumerState<ToolsView> {
+     );
+   }
+ 
+-  Widget _getOtherList(bool enableDeveloperMode) {
++  Widget _getOtherList() {
+     return generateSection(
+       title: context.appLocalizations.other,
+       items: [
+         const _DisclaimerItem(),
+-        if (enableDeveloperMode) const _DeveloperItem(),
+         const _InfoItem(),
+       ],
+     );
+   }
+ 
+-  Widget _getCoreList() {
+-    return generateSection(
+-      title: context.appLocalizations.coreGroup,
+-      items: [
+-        const _NetworkItem(),
+-        const _DnsItem(),
+-        if (system.isAndroid) const _AccessItem(),
+-        const TailscaleEntry(),
+-      ],
+-    );
+-  }
+-
+   Widget _getSettingList() {
+     return generateSection(
+       title: context.appLocalizations.settings,
+@@ -82,7 +64,6 @@ class _ToolViewState extends ConsumerState<ToolsView> {
          const _LocaleItem(),
          const _ThemeItem(),
          if (system.isDesktop) const _HotkeyItem(),
@@ -10681,18 +11142,32 @@ index 144bfda..39660a7 100644
          const _GeneralItem(),
        ],
      );
-@@ -97,6 +96,10 @@ class _ToolViewState extends ConsumerState<ToolsView> {
+@@ -90,19 +71,18 @@ class _ToolViewState extends ConsumerState<ToolsView> {
+ 
+   @override
+   Widget build(BuildContext context) {
+-    final developerMode = ref.watch(
+-      appSettingProvider.select((state) => state.developerMode),
+-    );
+     final navigation = ref
          .watch(moreToolsSelectorStateProvider)
          .navigationItems;
      final items = [
 +      generateSection(
 +        title: '青柠加速',
-+        items: [const _RenewalItem()],
++        items: [const _RenewalItem(), if (system.isAndroid) const _AccessItem()],
 +      ),
        if (navigation.isNotEmpty)
          generateSection(items: navigation.map(_buildNavigationMenuItem)),
-       _getCoreList(),
-@@ -166,19 +169,6 @@ class _ThemeItem extends StatelessWidget {
+-      _getCoreList(),
+-      const MitmSection(),
+       _getSettingList(),
+-      _getOtherList(developerMode),
++      _getOtherList(),
+     ];
+     return Scaffold(
+       title: context.appLocalizations.tools,
+@@ -166,19 +146,6 @@ class _ThemeItem extends StatelessWidget {
    }
  }
  
@@ -10712,7 +11187,61 @@ index 144bfda..39660a7 100644
  class _HotkeyItem extends StatelessWidget {
    const _HotkeyItem();
  
-@@ -252,7 +242,7 @@ class _DisclaimerItem extends StatelessWidget {
+@@ -192,19 +159,6 @@ class _HotkeyItem extends StatelessWidget {
+   }
+ }
+ 
+-class _AccessItem extends StatelessWidget {
+-  const _AccessItem();
+-
+-  @override
+-  Widget build(BuildContext context) {
+-    return ListItem.open(
+-      leading: const GlyphIcon(AppGlyphs.appsList),
+-      title: Text(context.appLocalizations.accessControl),
+-      widget: const AccessView(),
+-    );
+-  }
+-}
+-
+ class _GeneralItem extends StatelessWidget {
+   const _GeneralItem();
+ 
+@@ -218,33 +172,6 @@ class _GeneralItem extends StatelessWidget {
+   }
+ }
+ 
+-class _NetworkItem extends StatelessWidget {
+-  const _NetworkItem();
+-
+-  @override
+-  Widget build(BuildContext context) {
+-    final title = context.appLocalizations.network;
+-    return ListItem.open(
+-      leading: const GlyphIcon(AppGlyphs.key),
+-      title: Text(title),
+-      widget: BaseScaffold(title: title, body: const NetworkListView()),
+-    );
+-  }
+-}
+-
+-class _DnsItem extends StatelessWidget {
+-  const _DnsItem();
+-
+-  @override
+-  Widget build(BuildContext context) {
+-    return ListItem.open(
+-      leading: const GlyphIcon(AppGlyphs.dns),
+-      title: const Text('DNS'),
+-      widget: const DnsView(),
+-    );
+-  }
+-}
+-
+ class _DisclaimerItem extends StatelessWidget {
+   const _DisclaimerItem();
+ 
+@@ -252,7 +179,7 @@ class _DisclaimerItem extends StatelessWidget {
    Widget build(BuildContext context) {
      return ListItem.open(
        leading: const GlyphIcon(AppGlyphs.gavel),
@@ -10721,10 +11250,28 @@ index 144bfda..39660a7 100644
        widget: const DisclaimerView(),
      );
    }
-@@ -283,3 +273,17 @@ class _DeveloperItem extends StatelessWidget {
-     );
+@@ -271,15 +198,30 @@ class _InfoItem extends StatelessWidget {
    }
  }
+ 
+-class _DeveloperItem extends StatelessWidget {
+-  const _DeveloperItem();
++class _AccessItem extends StatelessWidget {
++  const _AccessItem();
+ 
+   @override
+   Widget build(BuildContext context) {
+     return ListItem.open(
+-      leading: const GlyphIcon(AppGlyphs.cpu),
+-      title: Text(context.appLocalizations.developerMode),
+-      widget: const DeveloperView(),
++      leading: const GlyphIcon(AppGlyphs.appsList),
++      title: Text(context.appLocalizations.accessControl),
++      subtitle: const Text('国内应用默认直连，可自行调整'),
++      widget: const AccessView(),
++    );
++  }
++}
 +
 +class _RenewalItem extends ConsumerWidget {
 +  const _RenewalItem();
@@ -10736,11 +11283,11 @@ index 144bfda..39660a7 100644
 +      title: const Text('续费套餐'),
 +      subtitle: const Text('输入优惠码续费'),
 +      onTap: () => showCloverRenewal(context, ref),
-+    );
-+  }
-+}
+     );
+   }
+ }
 diff --git a/pubspec.yaml b/pubspec.yaml
-index dd60b4f..6d03ef5 100644
+index dd60b4f..27c36fb 100644
 --- a/pubspec.yaml
 +++ b/pubspec.yaml
 @@ -1,7 +1,7 @@
@@ -10748,7 +11295,7 @@ index dd60b4f..6d03ef5 100644
  description: A multi-platform proxy client based on the Concord core, simple and easy to use, open-source and ad-free.
  publish_to: 'none'
 -version: 0.9.7+2026110401
-+version: 0.9.11+2027010103
++version: 0.9.12+2027010104
  environment:
    sdk: '>=3.10.0 <4.0.0'
    flutter: '>=3.50.0'
