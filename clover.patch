@@ -8986,10 +8986,10 @@ index 883a380..0cff175 100644
      @Default(LogLevel.error) @JsonKey(name: 'log-level') LogLevel logLevel,
      @Default(false) bool ipv6,
 diff --git a/lib/models/config.dart b/lib/models/config.dart
-index a1c4e18..61c6b2c 100644
+index a1c4e18..79b3954 100644
 --- a/lib/models/config.dart
 +++ b/lib/models/config.dart
-@@ -113,7 +113,31 @@ const defaultAuthenticationProps = AuthenticationProps();
+@@ -113,7 +113,39 @@ const defaultAuthenticationProps = AuthenticationProps();
  const defaultNetworkProps = NetworkProps();
  const defaultProxiesStyleProps = ProxiesStyleProps();
  const defaultWindowProps = WindowProps();
@@ -9017,6 +9017,14 @@ index a1c4e18..61c6b2c 100644
 +      'com.baidu.BaiduMap',
 +      'com.netease.cloudmusic',
 +      'com.tencent.qqmusic',
++      'com.smile.gifmaker',
++      'com.qiyi.video',
++      'com.tencent.qqlive',
++      'com.youku.phone',
++      'com.hunantv.imgo.activity',
++      'com.ss.android.article.video',
++      'com.baidu.haokan',
++      'com.cmvideo.miguvideo',
 +  ],
 +);
  const defaultThemeProps = ThemeProps(primaryColor: defaultPrimaryColor);
