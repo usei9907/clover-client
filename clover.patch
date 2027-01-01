@@ -27,6 +27,19 @@ index d2dc4a2..f3ee44c 100644
              }
  
              proguardFiles(
+diff --git a/android/app/src/main/kotlin/com/follow/clash/models/State.kt b/android/app/src/main/kotlin/com/follow/clash/models/State.kt
+index ed63c91..ae94983 100644
+--- a/android/app/src/main/kotlin/com/follow/clash/models/State.kt
++++ b/android/app/src/main/kotlin/com/follow/clash/models/State.kt
+@@ -6,7 +6,7 @@ import com.google.gson.JsonObject
+ data class SharedState(
+     val startTip: String = "Starting VPN...",
+     val stopTip: String = "Stopping VPN...",
+-    val currentProfileName: String = "FlClash",
++    val currentProfileName: String = "青柠加速",
+     val stopText: String = "Stop",
+     val onlyStatisticsProxy: Boolean = false,
+     val showStopAction: Boolean = true,
 diff --git a/android/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png b/android/app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png
 new file mode 100644
 index 0000000000000000000000000000000000000000..501ed74d9eb63d4bc880818d13a61526981a4969
@@ -4658,16 +4671,43 @@ index 444c9d1..5141bb9 100644
      <!-- Theme applied to the Android Window as soon as the process has started.
           This theme determines the color of the Android Window while your
 diff --git a/android/common/src/main/res/values/strings.xml b/android/common/src/main/res/values/strings.xml
-index 1e795f3..e3841aa 100644
+index 1e795f3..0747c12 100644
 --- a/android/common/src/main/res/values/strings.xml
 +++ b/android/common/src/main/res/values/strings.xml
 @@ -1,5 +1,5 @@
  <?xml version="1.0" encoding="utf-8"?>
  <resources>
 -    <string name="app_name">FlClash</string>
+-    <string name="service_channel_name">FlClash Service</string>
 +    <string name="app_name">青柠加速</string>
-     <string name="service_channel_name">FlClash Service</string>
++    <string name="service_channel_name">青柠加速服务</string>
  </resources>
+diff --git a/android/service/src/main/java/com/follow/clash/service/models/NotificationParams.kt b/android/service/src/main/java/com/follow/clash/service/models/NotificationParams.kt
+index f16ed6d..e5b74eb 100644
+--- a/android/service/src/main/java/com/follow/clash/service/models/NotificationParams.kt
++++ b/android/service/src/main/java/com/follow/clash/service/models/NotificationParams.kt
+@@ -1,7 +1,7 @@
+ package com.follow.clash.service.models
+ 
+ data class NotificationParams(
+-    val title: String = "FlClash",
++    val title: String = "青柠加速",
+     val stopText: String = "STOP",
+     val onlyStatisticsProxy: Boolean = false,
+     val showStopAction: Boolean = true,
+diff --git a/android/service/src/main/java/com/follow/clash/service/modules/NotificationModule.kt b/android/service/src/main/java/com/follow/clash/service/modules/NotificationModule.kt
+index db716e3..3302d83 100644
+--- a/android/service/src/main/java/com/follow/clash/service/modules/NotificationModule.kt
++++ b/android/service/src/main/java/com/follow/clash/service/modules/NotificationModule.kt
+@@ -90,7 +90,7 @@ internal class NotificationModule(
+             GlobalState.NOTIFICATION_CHANNEL,
+         ).apply {
+             setSmallIcon(R.drawable.ic_service)
+-            setContentTitle("FlClash")
++            setContentTitle("青柠加速")
+             setContentIntent(intent.toPendingIntent)
+             setPriority(NotificationCompat.PRIORITY_LOW)
+             setCategory(NotificationCompat.CATEGORY_SERVICE)
 diff --git a/assets/images/icon.png b/assets/images/icon.png
 index d9dc97bb90980db25ab0714e852489b94878c100..028c824711a17a8fc7cb36c7c09456d917325096 100644
 GIT binary patch
@@ -8606,11 +8646,36 @@ index 56dd052..eed7989 100644
      );
    }
  
+diff --git a/lib/common/app_localizations.dart b/lib/common/app_localizations.dart
+index c7ac937..9e4da24 100644
+--- a/lib/common/app_localizations.dart
++++ b/lib/common/app_localizations.dart
+@@ -11,8 +11,8 @@ AppLocalizations get currentAppLocalizations =>
+     lookupAppLocalizations(_currentLocale);
+ 
+ String appTitle({required bool developerBuild}) => developerBuild
+-    ? currentAppLocalizations.developerAppTitle(appName)
+-    : appName;
++    ? currentAppLocalizations.developerAppTitle(appDisplayName)
++    : appDisplayName;
+ 
+ AppLocalizations loadAppLocalizations(Locale locale) {
+   _currentLocale = AppLocalizations.delegate.isSupported(locale)
 diff --git a/lib/common/constant.dart b/lib/common/constant.dart
-index 3b2ec8a..e70bb73 100644
+index 3b2ec8a..aca2596 100644
 --- a/lib/common/constant.dart
 +++ b/lib/common/constant.dart
-@@ -42,7 +42,7 @@ const minTextScale = 0.8;
+@@ -15,6 +15,9 @@ import 'system.dart';
+ /// Core socket only under a directory of this name.
+ const appName = 'FlClash';
+ 
++/// User-visible brand name (recents/task label, about page, notifications).
++const appDisplayName = '青柠加速';
++
+ /// The status card's glow while su is granted stays off until the card shows
+ /// something that needs root again.
+ const suAccessGlowShown = false;
+@@ -42,7 +45,7 @@ const minTextScale = 0.8;
  
  const developerBuild = bool.fromEnvironment('DEVELOPER');
  
@@ -8619,7 +8684,7 @@ index 3b2ec8a..e70bb73 100644
  
  String _privateSocketPath() {
    final runtime = Platform.environment['XDG_RUNTIME_DIR'];
-@@ -146,7 +146,7 @@ const systemDnsRecordKey = 'system_dns_record';
+@@ -146,7 +149,7 @@ const systemDnsRecordKey = 'system_dns_record';
  const bootRecordKey = 'boot_record';
  const sharedStateKey = 'sharedState';
  const hostCredentialKey = 'host_credential';
@@ -8628,7 +8693,7 @@ index 3b2ec8a..e70bb73 100644
  const maxMobileWidth = 600;
  const maxLaptopWidth = 840;
  const defaultTestUrl = 'https://www.gstatic.com/generate_204';
-@@ -189,7 +189,7 @@ const proxiesListStoreKey = PageStorageKey<String>('proxies_list');
+@@ -189,7 +192,7 @@ const proxiesListStoreKey = PageStorageKey<String>('proxies_list');
  const toolsStoreKey = PageStorageKey<String>('tools');
  const profilesStoreKey = PageStorageKey<String>('profiles');
  
@@ -8685,6 +8750,19 @@ index 883a380..0cff175 100644
      @Default(false) @JsonKey(name: 'allow-lan') bool allowLan,
      @Default(LogLevel.error) @JsonKey(name: 'log-level') LogLevel logLevel,
      @Default(false) bool ipv6,
+diff --git a/lib/pages/error.dart b/lib/pages/error.dart
+index e7a276e..f49c6af 100644
+--- a/lib/pages/error.dart
++++ b/lib/pages/error.dart
+@@ -36,7 +36,7 @@ class InitErrorApp extends StatelessWidget {
+   Widget build(BuildContext context) {
+     return PrismApp(
+       debugShowCheckedModeBanner: false,
+-      title: appName,
++      title: appDisplayName,
+       theme: _theme(Brightness.light),
+       darkTheme: _theme(Brightness.dark),
+       localizationsDelegates: const [
 diff --git a/lib/providers/actions/update.dart b/lib/providers/actions/update.dart
 index f968db8..e7f617e 100644
 --- a/lib/providers/actions/update.dart
@@ -8698,6 +8776,19 @@ index f968db8..e7f617e 100644
      _state = const UpdatePrompted();
      bool? accepted;
      try {
+diff --git a/lib/views/about.dart b/lib/views/about.dart
+index 8606bd8..acceee3 100644
+--- a/lib/views/about.dart
++++ b/lib/views/about.dart
+@@ -251,7 +251,7 @@ class _AboutHero extends StatelessWidget {
+           ),
+           const SizedBox(height: 20),
+           Text(
+-            appName,
++            appDisplayName,
+             style: AppTextStyle.title2.of(context, emphasized: true),
+           ),
+           const SizedBox(height: 10),
 diff --git a/lib/views/disclaimer.dart b/lib/views/disclaimer.dart
 index 65ab080..32966aa 100644
 --- a/lib/views/disclaimer.dart
@@ -10028,7 +10119,7 @@ index 144bfda..4fa6f38 100644
 +  }
 +}
 diff --git a/pubspec.yaml b/pubspec.yaml
-index dd60b4f..d04c127 100644
+index dd60b4f..07bddca 100644
 --- a/pubspec.yaml
 +++ b/pubspec.yaml
 @@ -1,7 +1,7 @@
@@ -10036,7 +10127,7 @@ index dd60b4f..d04c127 100644
  description: A multi-platform proxy client based on the Concord core, simple and easy to use, open-source and ad-free.
  publish_to: 'none'
 -version: 0.9.7+2026110401
-+version: 0.9.9+2027010101
++version: 0.9.10+2027010102
  environment:
    sdk: '>=3.10.0 <4.0.0'
    flutter: '>=3.50.0'
